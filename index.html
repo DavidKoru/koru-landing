@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Koru FactorIA · Mejora operativa con automatización e IA para PYMEs</title>
+<meta name="description" content="Consultoría de mejora operativa apoyada en automatización e IA para PYMEs. Primero ordeno tu operación, luego la automatizo. Sistema funcionando en 4 semanas.">
+<meta name="author" content="David · Koru FactorIA">
+
+<!-- ▼▼ EDITAR estas URLs si publicas el repo con otro nombre/dominio ▼▼ -->
+<link rel="canonical" href="https://davidkoru.github.io/koru-landing/">
+<meta property="og:url" content="https://davidkoru.github.io/koru-landing/">
+<meta property="og:image" content="https://davidkoru.github.io/koru-landing/og-image.png">
+<meta name="twitter:image" content="https://davidkoru.github.io/koru-landing/og-image.png">
+<!-- ▲▲ EDITAR estas URLs ▲▲ -->
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Koru FactorIA">
+<meta property="og:title" content="Tu operación mejora primero. La tecnología la sostiene.">
+<meta property="og:description" content="Consultoría de mejora operativa apoyada en automatización e IA para PYMEs. Sistema funcionando en 4 semanas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Koru FactorIA · Mejora operativa con IA para PYMEs">
+<meta name="twitter:description" content="Primero ordeno tu operación, luego la automatizo. Sistema funcionando en 4 semanas.">
+
+<meta name="theme-color" content="#111010">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FAFAF8;
+    --black: #111010;
+    --gold: #A8865C;
+    --gold-light: #C9A97A;
+    --gold-pale: #F2E8DA;
+    --gray: #6B6B6B;
+    --gray-light: #E8E4DF;
+    --border: #DDD8D0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 248, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-brand span { color: var(--gold); }
+
+  .nav-brand img.brand-logo { width: 26px; height: 26px; display: block; }
+
+  .nav-cta {
+    display: inline-block;
+    padding: 9px 22px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover { background: transparent; color: var(--gold); }
+
+  .nav-cta .lbl-short { display: none; }
+
+  /* SECTIONS */
+  section {
+    display: block;
+    padding: 100px 0 80px;
+    background: var(--white);
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 48px;
+    width: 100%;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .section-label span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* DISPLAY HEADLINE */
+  .display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    margin-bottom: 28px;
+  }
+
+  .display em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .display strong {
+    font-weight: 600;
+  }
+
+  .lead {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 40px 0;
+  }
+
+  /* CARDS GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .card {
+    background: var(--white);
+    padding: 36px 32px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* STEP LIST */
+  .steps {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .step:first-child { border-top: 1px solid var(--border); }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .step .step-meta {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* DELIVERABLES LIST */
+  .deliver-list {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .deliver-item {
+    background: var(--white);
+    padding: 28px 32px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .deliver-icon {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .deliver-item h4 {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    letter-spacing: 0.02em;
+  }
+
+  .deliver-item p {
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* PROOF SECTION */
+  .proof-box {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+  }
+
+  .proof-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gold);
+  }
+
+  .proof-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .proof-box p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 660px;
+  }
+
+  /* COMPARISON TABLE */
+  .comparison {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .comparison table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comparison thead tr {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .comparison thead th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .comparison thead th:first-child {
+    color: var(--gray);
+    font-weight: 400;
+  }
+
+  .comparison thead th.col-koru {
+    color: var(--gold-light);
+  }
+
+  .comparison tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comparison tbody tr:last-child { border-bottom: none; }
+
+  .comparison tbody tr:nth-child(even) td {
+    background: rgba(168, 134, 92, 0.04);
+  }
+
+  .comparison tbody td {
+    padding: 16px 24px;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gray);
+  }
+
+  .comparison tbody td:first-child {
+    font-weight: 500;
+    color: var(--black);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .comparison tbody td.col-koru {
+    color: var(--black);
+    font-weight: 400;
+  }
+
+  .check { color: var(--gold); font-weight: 600; }
+
+  /* BEFORE/AFTER */
+  .transform {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    align-items: stretch;
+    border: 1px solid var(--border);
+  }
+
+  .transform-col {
+    padding: 40px 36px;
+  }
+
+  .transform-col.before {
+    background: #F6F4F1;
+  }
+
+  .transform-col.after {
+    background: var(--white);
+  }
+
+  .transform-arrow {
+    background: var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .transform-arrow svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .transform-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .before .transform-label { color: var(--gray); }
+  .after .transform-label { color: var(--gold); }
+
+  .transform-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .transform-list li {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--gray);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .transform-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+  }
+
+  .after .transform-list li::before {
+    content: '→';
+    color: var(--gold);
+  }
+
+  .after .transform-list li {
+    color: var(--black);
+    font-weight: 400;
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .pricing-card {
+    background: var(--white);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pricing-card.featured {
+    background: var(--black);
+  }
+
+  .pricing-tag {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+    font-weight: 500;
+  }
+
+  .pricing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.15;
+    color: var(--black);
+  }
+
+  .featured .pricing-name { color: var(--white); }
+
+  .pricing-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin: 16px 0 6px;
+  }
+
+  .pricing-period {
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .featured .pricing-period { color: #888; }
+
+  .pricing-desc {
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: 20px;
+  }
+
+  .featured .pricing-desc { color: #999; }
+
+  .pricing-note {
+    font-size: 11px;
+    color: var(--gold);
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+
+  .pricing-footer {
+    margin-top: 48px;
+    padding: 40px;
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .pricing-footer .display {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .pricing-footer .lead {
+    font-size: 15px;
+    margin: 0 auto 28px;
+    max-width: 480px;
+  }
+
+  /* CTA BUTTONS */
+  .cta-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 40px;
+    background: var(--black);
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    border: 1px solid var(--black);
+  }
+
+  .cta-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+  }
+
+  .cta-btn-outline {
+    display: inline-block;
+    padding: 14px 40px;
+    background: transparent;
+    color: var(--black);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+    border: 1px solid var(--black);
+  }
+
+  .cta-btn-outline:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .cta-sub {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* COVER SECTION */
+  #cover {
+    background: var(--black) !important;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 80px 0;
+    box-sizing: border-box;
+  }
+
+  .hero-logo {
+    display: block;
+    width: 92px;
+    height: auto;
+    margin: 0 auto 40px;
+  }
+
+  #cover .display {
+    color: var(--white);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    max-width: 720px;
+  }
+
+  #cover .lead {
+    color: #999;
+    max-width: 520px;
+  }
+
+  #cover .divider { background: var(--gold); }
+
+  #cover .section-label span { color: var(--gold-light); }
+  #cover .section-label::before { background: var(--gold); }
+
+  .cover-meta {
+    margin-top: 48px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+
+  .cover-meta-item {
+    font-size: 12px;
+    color: #777;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  .cover-meta-item strong {
+    display: block;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  /* TAGLINE PILL */
+  .tagline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    border: 1px solid rgba(168,134,92,0.4);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 400;
+    margin-bottom: 36px;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .hero-cta {
+    margin-top: 36px;
+  }
+
+  .hero-cta .cta-row { justify-content: flex-start; }
+
+  .hero-cta .cta-btn-outline { color: var(--white); border-color: rgba(255,255,255,0.4); }
+  .hero-cta .cta-btn-outline:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+
+  /* PAIN SECTION specifics */
+  .pain-items {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pain-item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .pain-item:first-child { border-top: 1px solid var(--border); }
+
+  .pain-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--black);
+  }
+
+  .pain-item p {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* QUOTE PULL */
+  .pull-quote {
+    margin-top: 40px;
+    padding: 32px 40px;
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--black);
+    line-height: 1.5;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: #777;
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* SCROLL NAV DOTS */
+  .scroll-nav {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 90;
+  }
+
+  .scroll-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .scroll-dot.active {
+    background: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; }
+    .nav-brand { font-size: 14px; gap: 7px; }
+    .nav-brand img.brand-logo { width: 22px; height: 22px; }
+    .nav-cta { padding: 8px 14px; font-size: 10px; letter-spacing: 0.08em; white-space: nowrap; }
+    .nav-cta .lbl-long { display: none; }
+    .nav-cta .lbl-short { display: inline; }
+    .tagline-pill { font-size: 10px; letter-spacing: 0.1em; padding: 6px 14px; }
+    .container { padding: 0 24px; }
+    section { padding: 90px 0 60px; min-height: auto; }
+    .grid-2, .grid-3, .pricing-grid { grid-template-columns: 1fr; }
+    .deliver-list { grid-template-columns: 1fr; }
+    .pain-item { grid-template-columns: 1fr; gap: 12px; }
+    .transform { grid-template-columns: 1fr; }
+    .transform-arrow { display: none; }
+    .cover-meta { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .scroll-nav { display: none; }
+    .hero-cta .cta-row { justify-content: stretch; }
+    .hero-cta .cta-btn, .hero-cta .cta-btn-outline { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#cover" class="nav-brand">
+    <img src="logo.png" alt="Koru FactorIA" class="brand-logo">
+    Koru <span>Factor</span>IA
+  </a>
+  <a href="https://cal.com/david-blanco-hernandez-arwic0/llamada-de-diagnostico" target="_blank" rel="noopener" class="nav-cta"><span class="lbl-long">Reservar llamada</span><span class="lbl-short">Reservar</span></a>
+</nav>
+
+<!-- SCROLL DOTS -->
+<nav class="scroll-nav" id="scrollNav">
+  <div class="scroll-dot active" data-target="cover" title="Portada"></div>
+  <div class="scroll-dot" data-target="autoridad" title="Quién soy"></div>
+  <div class="scroll-dot" data-target="problema" title="El problema"></div>
+  <div class="scroll-dot" data-target="para-quien" title="Para quién"></div>
+  <div class="scroll-dot" data-target="metodo" title="El método"></div>
+  <div class="scroll-dot" data-target="entregables" title="Entregables"></div>
+  <div class="scroll-dot" data-target="prueba" title="Proyectos"></div>
+  <div class="scroll-dot" data-target="diferenciador" title="Diferenciador"></div>
+  <div class="scroll-dot" data-target="transformacion" title="Transformación"></div>
+  <div class="scroll-dot" data-target="inversion" title="Inversión"></div>
+</nav>
+
+<!-- 01 COVER -->
+<section id="cover">
+  <div class="container">
+    <img src="logo.png" alt="Koru FactorIA" class="hero-logo">
+    <div class="tagline-pill">Automatización &amp; IA para PYMEs</div>
+    <div class="section-label"><span>David · Donostia-San Sebastián</span></div>
+    <h1 class="display">
+      Tu operación<br>
+      <em>mejora primero.</em><br>
+      La tecnología la sostiene.
+    </h1>
+    <div class="divider"></div>
+    <p class="lead">Consultoría de mejora operativa apoyada en automatización e IA — para PYMEs que quieren trabajar mejor, no solo más rápido. Sistema funcionando en 4 semanas.</p>
+    <div class="hero-cta">
+      <div class="cta-row">
+        <a href="https://cal.com/david-blanco-hernandez-arwic0/llamada-de-diagnostico" target="_blank" rel="noopener" class="cta-btn">Reservar llamada de diagnóstico</a>
+        <a href="mailto:david@korufactoria.com" class="cta-btn-outline">Escríbeme</a>
+      </div>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <strong>David</strong>
+        Consultor · Koru FactorIA
+      </div>
+      <div class="cover-meta-item">
+        <strong>david@korufactoria.com</strong>
+        600 077 578
+      </div>
+      <div class="cover-meta-item">
+        <strong>korufactoria.com</strong>
+        Donostia-San Sebastián
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 AUTORIDAD -->
+<section id="autoridad">
+  <div class="container">
+    <div class="section-label"><span>01 · Quién está detrás</span></div>
+    <h2 class="display">Procesos primero.<br><em>Tecnología después.</em></h2>
+    <p class="lead">Vengo de más de 15 años gestionando procesos en entornos industriales, donde un proceso mal diseñado no es un inconveniente — es coste, retraso y riesgo real. Esa cultura es la que traigo a cada proyecto.</p>
+
+    <div class="grid-2" style="margin-top:48px;">
+      <div class="card">
+        <span class="card-label">El enfoque</span>
+        <h3>Primero ordeno. Luego automatizo.</h3>
+        <p>Automatizar un proceso roto solo produce caos más rápido. Mi punto de partida siempre es entender cómo funciona tu operación real antes de proponer ninguna herramienta.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">La herramienta</span>
+        <h3>La IA es el medio, no el fin.</h3>
+        <p>No te vendo tecnología. Te vendo un sistema que trabaja mejor. Make, n8n, GPT, Google Workspace — lo que el caso necesite, integrado con lo que ya usas.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Mi compromiso</span>
+        <h3>Sin humo. Sin inventar métricas.</h3>
+        <p>Si no veo que puedo mejorar algo concreto en tu negocio, te lo digo. Empezamos con un diagnóstico de bajo riesgo para que veas cómo pienso antes de comprometerte a nada grande.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">La mentalidad</span>
+        <h3>No se trata de llegar rápido.</h3>
+        <p>Se trata de llegar lejos. La mejora operativa no es un sprint — es un sistema que se construye bien y se sostiene en el tiempo. Esa es la diferencia entre una herramienta y un activo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <div class="section-label"><span>02 · El problema</span></div>
+    <h2 class="display">Lo que hoy te cuesta<br>tiempo, dinero<br><em>y tranquilidad.</em></h2>
+
+    <div class="pain-items">
+      <div class="pain-item">
+        <h3>Horas que se van en tareas que podrían hacerse solas.</h3>
+        <p>Facturas que se introducen a mano, informes que se construyen cada lunes desde cero, datos que se copian de una herramienta a otra. Trabajo que consume tiempo de tu equipo sin generar ningún valor.</p>
+      </div>
+      <div class="pain-item">
+        <h3>Procesos que viven en la cabeza de una persona.</h3>
+        <p>Si esa persona falta, el proceso se para. No hay documentación, no hay sistema — hay costumbre. Escalar así no es posible: cada crecimiento depende de contratar más gente para hacer lo mismo.</p>
+      </div>
+      <div class="pain-item">
+        <h3>Herramientas que no se hablan entre sí.</h3>
+        <p>El CRM no está conectado con la hoja de cálculo. El correo no alimenta ningún registro. Tienes herramientas, pero no tienes sistema. El resultado es información duplicada, errores y tiempo perdido buscando datos.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"La mayoría de las PYMEs no tienen un problema de esfuerzo. Tienen un problema de arquitectura operativa. Y eso se puede rediseñar."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 PARA QUIÉN -->
+<section id="para-quien">
+  <div class="container">
+    <div class="section-label"><span>03 · Para quién es</span></div>
+    <h2 class="display">Esto es <em>para ti</em><br>si…</h2>
+
+    <div class="grid-2" style="margin-top:48px;">
+      <div class="card" style="background:var(--gold-pale);">
+        <span class="card-label" style="color:var(--black);letter-spacing:0.12em;">Es para ti</span>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+          <li style="font-size:14px;font-weight:300;color:var(--black);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--gold);">✓</span>
+            Tienes una PYME o llevas un equipo pequeño en España — sin departamento técnico propio.
+          </li>
+          <li style="font-size:14px;font-weight:300;color:var(--black);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--gold);">✓</span>
+            Hay tareas repetitivas en tu operación que sientes que "alguien debería automatizar".
+          </li>
+          <li style="font-size:14px;font-weight:300;color:var(--black);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--gold);">✓</span>
+            Quieres resultados concretos, no un proyecto largo que no llega a nada.
+          </li>
+          <li style="font-size:14px;font-weight:300;color:var(--black);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--gold);">✓</span>
+            Valoras tener un interlocutor directo que entiende el negocio, no solo la tecnología.
+          </li>
+        </ul>
+      </div>
+      <div class="card" style="background:#F6F4F1;">
+        <span class="card-label" style="color:var(--gray);">No es para ti</span>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:8px;">
+          <li style="font-size:14px;font-weight:300;color:var(--gray);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--border);">✗</span>
+            Buscas una solución genérica lista para usar sin proceso de implementación.
+          </li>
+          <li style="font-size:14px;font-weight:300;color:var(--gray);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--border);">✗</span>
+            Quieres solo la herramienta, sin diagnóstico previo ni mejora de proceso.
+          </li>
+          <li style="font-size:14px;font-weight:300;color:var(--gray);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--border);">✗</span>
+            Esperas resultados sin dedicar 1-2 horas iniciales para explicar cómo funciona tu negocio.
+          </li>
+          <li style="font-size:14px;font-weight:300;color:var(--gray);padding-left:20px;position:relative;">
+            <span style="position:absolute;left:0;color:var(--border);">✗</span>
+            Prefieres seguir haciendo las cosas como siempre antes de adaptar algo nuevo.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 MÉTODO -->
+<section id="metodo">
+  <div class="container">
+    <div class="section-label"><span>04 · El método</span></div>
+    <h2 class="display">Cinco pasos.<br><em>Una dirección.</em></h2>
+    <p class="lead">No empiezo construyendo. Empiezo entendiendo. Cada fase entrega algo concreto y prepara la siguiente.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <h3>Diagnóstico</h3>
+          <p>Auditoría de tus procesos actuales. Identificamos dónde se pierde tiempo y dinero, qué se puede automatizar y con qué impacto. Entregamos un roadmap priorizado antes de tocar nada.</p>
+          <div class="step-meta">1 semana · 300 € (se descuenta si contratas)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <h3>Diseño del sistema</h3>
+          <p>Proponemos la arquitectura de automatización a medida para tu caso. Ves el plan completo — qué herramientas, qué flujos, qué resultado esperado — antes de aprobar la implementación.</p>
+          <div class="step-meta">Incluido en el proyecto</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <h3>Implementación</h3>
+          <p>Construimos e integramos los flujos automatizados con las herramientas que ya usas. Cada entrega pasa control de calidad antes de activarse en tu operación real.</p>
+          <div class="step-meta">2–3 semanas</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <h3>Entrega y activación</h3>
+          <p>Sistema documentado, funcionando en producción. Sesión de activación con tu equipo para que operen el sistema sin depender de soporte técnico para el uso diario.</p>
+          <div class="step-meta">Semana 4</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div>
+          <h3>Mantenimiento continuo</h3>
+          <p>Soporte mensual para ajustes, mejoras y escalado. El sistema crece con tu negocio. Opcional — el sistema te pertenece y no depende de mí para seguir funcionando.</p>
+          <div class="step-meta">Mensual · opcional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ENTREGABLES -->
+<section id="entregables">
+  <div class="container">
+    <div class="section-label"><span>05 · Entregables</span></div>
+    <h2 class="display">Lo que recibes.<br><em>Nada vago.</em></h2>
+    <p class="lead">Todo lo que entra al proyecto queda por escrito y se entrega como artefacto concreto.</p>
+
+    <div class="deliver-list">
+      <div class="deliver-item">
+        <div class="deliver-icon"></div>
+        <div>
+          <h4>Informe de diagnóstico operativo</h4>
+          <p>Mapa de procesos actuales, horas estimadas de pérdida semanal y roadmap priorizado de automatizaciones.</p>
+        </div>
+      </div>
+      <div class="deliver-item">
+        <div class="deliver-icon"></div>
+        <div>
+          <h4>Sistema(s) automatizados en producción</h4>
+          <p>Flujos construidos e integrados con tus herramientas actuales. Probados antes de la entrega.</p>
+        </div>
+      </div>
+      <div class="deliver-item">
+        <div class="deliver-icon"></div>
+        <div>
+          <h4>Documentación de uso</h4>
+          <p>Manual operativo sin tecnicismos. Cualquier persona de tu equipo entiende qué hace el sistema y cómo supervisarlo.</p>
+        </div>
+      </div>
+      <div class="deliver-item">
+        <div class="deliver-icon"></div>
+        <div>
+          <h4>Sesión de activación</h4>
+          <p>Sesión de entrega en vivo con tu equipo. El sistema se explica pieza a pieza hasta que lo controlas.</p>
+        </div>
+      </div>
+      <div class="deliver-item">
+        <div class="deliver-icon"></div>
+        <div>
+          <h4>Soporte post-entrega</h4>
+          <p>Período de ajustes incluido. Extensible mediante mantenimiento mensual opcional.</p>
+        </div>
+      </div>
+      <div class="deliver-item">
+        <div class="deliver-icon"></div>
+        <div>
+          <h4>Roadmap de mejoras</h4>
+          <p>Lista de siguientes automatizaciones recomendadas para seguir escalando la operación.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding:24px 32px;border:1px solid var(--border);background:var(--gold-pale);">
+      <p style="font-size:13px;color:var(--gray);font-weight:300;font-style:italic;">
+        Una entrega solo está lista cuando cumple tres criterios: <strong style="color:var(--black);font-style:normal;">Estable</strong> (no se rompe en uso normal) · <strong style="color:var(--black);font-style:normal;">Documentada</strong> (cualquiera entiende qué hace) · <strong style="color:var(--black);font-style:normal;">Autónoma</strong> (funciona sin que yo intervenga). Si falta una, no se entrega.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PRUEBA -->
+<section id="prueba">
+  <div class="container">
+    <div class="section-label"><span>06 · Proyectos</span></div>
+    <h2 class="display">Sin humo.<br><em>Con criterio.</em></h2>
+
+    <div class="proof-box">
+      <span class="proof-tag">Estado actual · 2026</span>
+      <p>Koru FactorIA está en fase de primeros proyectos. Los primeros resultados documentados se publicarán próximamente con toda la transparencia y detalle que me exijo a mí mismo.</p>
+      <p style="margin-top:16px;">Lo que sí puedo respaldar hoy: más de 15 años aplicando metodología de mejora operativa en entornos donde los procesos tienen consecuencias reales. Ese rigor — no la promesa — es lo que traigo a cada proyecto.</p>
+      <p style="margin-top:16px;">Por eso el primer paso es a tu favor: el diagnóstico de 300 € te da un entregable real aunque no sigamos. Si avanzas al proyecto, ese importe se descuenta íntegro. El riesgo lo asumo yo, no tú.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <span class="card-label">Ejemplo de implementación tipo</span>
+        <h3>Gestión de facturas de proveedor</h3>
+        <p>Una empresa de servicios recibía facturas por email y WhatsApp. El proceso manual —descargar, renombrar, registrar— consumía 3 horas semanales. Con KoruFlow, el sistema lee el mensaje, extrae los datos clave, archiva el PDF en Drive y registra el gasto automáticamente. Tiempo actual: 0 horas.</p>
+      </div>
+      <div class="card">
+        <span class="card-label">Ejemplo de implementación tipo</span>
+        <h3>Seguimiento comercial automatizado</h3>
+        <p>Un equipo comercial de 3 personas gestionaba seguimientos de leads en Excel. Los recordatorios se olvidaban, las oportunidades se enfriaban. KoruAgent automatiza el seguimiento, registra cada interacción en CRM y alerta al responsable cuando debe actuar. Sin copia-pega entre herramientas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 DIFERENCIADOR -->
+<section id="diferenciador">
+  <div class="container">
+    <div class="section-label"><span>07 · Por qué Koru FactorIA</span></div>
+    <h2 class="display">Koru vs.<br><em>lo de siempre.</em></h2>
+    <p class="lead">No es solo una cuestión de precio o de rapidez. Es de dónde vengo y cómo entrego.</p>
+
+    <div class="comparison">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th class="col-koru">Koru FactorIA</th>
+            <th>Agencia de IA</th>
+            <th>Consultor tradicional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Punto de partida</td>
+            <td class="col-koru">Diagnóstico de tu operación real</td>
+            <td>Herramienta genérica pre-armada</td>
+            <td>Metodología de varios meses</td>
+          </tr>
+          <tr>
+            <td>Enfoque</td>
+            <td class="col-koru">Mejora operativa — la IA es el medio</td>
+            <td>Vender tecnología</td>
+            <td>Entregables sin implementación</td>
+          </tr>
+          <tr>
+            <td>Plazo</td>
+            <td class="col-koru"><span class="check">✓</span> 2–4 semanas</td>
+            <td>1–3 meses</td>
+            <td>3–6 meses</td>
+          </tr>
+          <tr>
+            <td>Precio</td>
+            <td class="col-koru"><span class="check">✓</span> Accesible para PYMEs</td>
+            <td>Elevado</td>
+            <td>Muy elevado</td>
+          </tr>
+          <tr>
+            <td>Interlocutor</td>
+            <td class="col-koru"><span class="check">✓</span> Hablas directamente conmigo</td>
+            <td>Cuenta de cliente sin contacto directo</td>
+            <td>Depende del proyecto</td>
+          </tr>
+          <tr>
+            <td>Resultado</td>
+            <td class="col-koru"><span class="check">✓</span> Sistema funcionando y documentado</td>
+            <td>Herramienta instalada</td>
+            <td>Informe de recomendaciones</td>
+          </tr>
+          <tr>
+            <td>Si algo cambia</td>
+            <td class="col-koru"><span class="check">✓</span> Tu equipo lo entiende y lo ajusta</td>
+            <td>Vuelves a depender del proveedor</td>
+            <td>Nuevo proyecto</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pull-quote" style="margin-top:32px;">
+      <p>"La mayoría te vende una herramienta y te deja a solas con ella. Yo te entrego un sistema que funciona sin mí — y te lo documento para que sea tuyo de verdad."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 TRANSFORMACIÓN -->
+<section id="transformacion">
+  <div class="container">
+    <div class="section-label"><span>08 · Resultado + plazo</span></div>
+    <h2 class="display">Antes y <em>después.</em></h2>
+    <p class="lead">El cambio que provoco es concreto: tu operación deja de depender de que tú estés presente en cada detalle.</p>
+
+    <div class="transform">
+      <div class="transform-col before">
+        <span class="transform-label">Hoy</span>
+        <ul class="transform-list">
+          <li>Tareas repetitivas que consumen horas de tu equipo cada semana.</li>
+          <li>Procesos que viven en la cabeza de una persona — si falta, todo se para.</li>
+          <li>Herramientas desconectadas: copia-pega constante entre sistemas.</li>
+          <li>Escalar significa contratar más personas para hacer lo mismo.</li>
+          <li>Tiempo dedicado a sostener la operación, no a mejorarla.</li>
+        </ul>
+      </div>
+      <div class="transform-arrow">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </div>
+      <div class="transform-col after">
+        <span class="transform-label">En 4 semanas</span>
+        <ul class="transform-list">
+          <li>Las tareas repetitivas corren solas. Tu equipo se enfoca en lo que importa.</li>
+          <li>Procesos documentados y automatizados. El sistema no depende de nadie.</li>
+          <li>Herramientas integradas. La información fluye sin intervención manual.</li>
+          <li>Escalar significa activar el siguiente workflow, no contratar.</li>
+          <li>Tiempo recuperado para crecer, mejorar y tomar mejores decisiones.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding:28px 36px;border:1px solid var(--border);background:var(--gold-pale);display:flex;gap:48px;align-items:center;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);line-height:1;">4</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-top:4px;">semanas</div>
+      </div>
+      <div style="width:1px;height:48px;background:var(--border);"></div>
+      <div style="flex:1;min-width:200px;">
+        <p style="font-size:14px;color:var(--black);font-weight:300;line-height:1.6;">Primera automatización funcionando en producción. ROI visible en el primer mes de operación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 INVERSIÓN -->
+<section id="inversion">
+  <div class="container">
+    <div class="section-label"><span>09 · Inversión</span></div>
+    <h2 class="display">La escalera.<br><em>Sin sorpresas.</em></h2>
+    <p class="lead">Cada peldaño entrega valor por sí solo y prepara el siguiente. No tienes que comprometerte a nada grande para empezar.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <span class="pricing-tag">Empieza aquí</span>
+        <div class="pricing-name">Diagnóstico operativo</div>
+        <div class="pricing-price">300€</div>
+        <div class="pricing-period">pago único · +IVA</div>
+        <p class="pricing-desc">Auditoría de tus procesos actuales + mapa de procesos + roadmap priorizado de automatizaciones. 1 semana. Entregable real aunque no sigamos.</p>
+        <div class="pricing-note">Se descuenta íntegro si contratas el proyecto.</div>
+      </div>
+      <div class="pricing-card featured">
+        <span class="pricing-tag">Más habitual</span>
+        <div class="pricing-name">Proyecto de implementación</div>
+        <div class="pricing-price">según propuesta</div>
+        <div class="pricing-period">precio cerrado · +IVA</div>
+        <p class="pricing-desc">Diagnóstico + diseño + implementación de automatizaciones + documentación + sesión de activación. Sistema funcionando en 4 semanas.</p>
+        <div class="pricing-note">El diagnóstico previo se descuenta del total.</div>
+      </div>
+      <div class="pricing-card">
+        <span class="pricing-tag">Recurrente</span>
+        <div class="pricing-name">Mantenimiento mensual</div>
+        <div class="pricing-price">según propuesta</div>
+        <div class="pricing-period">mes · +IVA · cancelable</div>
+        <p class="pricing-desc">Soporte, ajustes, mejoras y nuevas automatizaciones a medida que el negocio crece. Opcional — el sistema te pertenece.</p>
+        <div class="pricing-note">Sin permanencia. Cancelas cuando quieras.</div>
+      </div>
+    </div>
+
+    <div class="pricing-footer">
+      <div class="display">¿Comenzamos?</div>
+      <p class="lead">El primer paso es una llamada de 20 minutos — sin coste, sin compromiso. Mapeamos tu primer proceso y ves cómo pienso antes de decidir nada.</p>
+      <div class="cta-row">
+        <a href="https://cal.com/david-blanco-hernandez-arwic0/llamada-de-diagnostico" target="_blank" rel="noopener" class="cta-btn">Reserva tu llamada de diagnóstico</a>
+        <a href="mailto:david@korufactoria.com" class="cta-btn-outline">Escríbeme un email</a>
+      </div>
+      <div class="cta-sub">david@korufactoria.com · 600 077 578 · o si lo prefieres, lo hablamos tomando un café.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <img src="logo.png" alt="Koru FactorIA" style="width:18px;height:18px;display:inline-block;vertical-align:middle;margin-right:8px;">
+    Koru FactorIA · 2026 · Donostia-San Sebastián
+  </div>
+  <div style="display:flex;gap:24px;">
+    <a href="mailto:david@korufactoria.com">david@korufactoria.com</a>
+    <a href="https://cal.com/david-blanco-hernandez-arwic0/llamada-de-diagnostico" target="_blank" rel="noopener">Reservar llamada</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll dots navigation
+  const dots = document.querySelectorAll('.scroll-dot');
+  const sections = ['cover','autoridad','problema','para-quien','metodo','entregables','prueba','diferenciador','transformacion','inversion'];
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      document.getElementById(dot.dataset.target).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = sections.indexOf(entry.target.id);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+</script>
+</body>
+</html>
