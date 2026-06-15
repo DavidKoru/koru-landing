@@ -816,32 +816,6 @@
 
   footer a { color: var(--gold); text-decoration: none; }
 
-  /* SCROLL NAV DOTS */
-  .scroll-nav {
-    position: fixed;
-    right: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    z-index: 90;
-  }
-
-  .scroll-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--border);
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-  }
-
-  .scroll-dot.active {
-    background: var(--gold);
-    transform: scale(1.3);
-  }
-
   /* RESPONSIVE */
   @media (max-width: 768px) {
     nav { padding: 0 16px; }
@@ -859,7 +833,6 @@
     .transform { grid-template-columns: 1fr; }
     .transform-arrow { display: none; }
     .cover-meta { flex-direction: column; gap: 24px; align-items: flex-start; }
-    .scroll-nav { display: none; }
     .hero-cta .cta-row { justify-content: stretch; }
     .hero-cta .cta-btn, .hero-cta .cta-btn-outline { width: 100%; text-align: center; }
   }
@@ -874,20 +847,6 @@
     Koru <span>Factor</span>IA
   </a>
   <a href="https://cal.com/david-blanco-hernandez-arwic0/llamada-de-diagnostico" target="_blank" rel="noopener" class="nav-cta"><span class="lbl-long">Reservar llamada</span><span class="lbl-short">Reservar</span></a>
-</nav>
-
-<!-- SCROLL DOTS -->
-<nav class="scroll-nav" id="scrollNav">
-  <div class="scroll-dot active" data-target="cover" title="Portada"></div>
-  <div class="scroll-dot" data-target="autoridad" title="Quién soy"></div>
-  <div class="scroll-dot" data-target="problema" title="El problema"></div>
-  <div class="scroll-dot" data-target="para-quien" title="Para quién"></div>
-  <div class="scroll-dot" data-target="metodo" title="El método"></div>
-  <div class="scroll-dot" data-target="entregables" title="Entregables"></div>
-  <div class="scroll-dot" data-target="prueba" title="Proyectos"></div>
-  <div class="scroll-dot" data-target="diferenciador" title="Diferenciador"></div>
-  <div class="scroll-dot" data-target="transformacion" title="Transformación"></div>
-  <div class="scroll-dot" data-target="inversion" title="Inversión"></div>
 </nav>
 
 <!-- 01 COVER -->
@@ -1353,30 +1312,5 @@
   </div>
 </footer>
 
-<script>
-  // Scroll dots navigation
-  const dots = document.querySelectorAll('.scroll-dot');
-  const sections = ['cover','autoridad','problema','para-quien','metodo','entregables','prueba','diferenciador','transformacion','inversion'];
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      document.getElementById(dot.dataset.target).scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = sections.indexOf(entry.target.id);
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
-    });
-  }, { threshold: 0.4 });
-
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
-  });
-</script>
 </body>
 </html>
